@@ -2,12 +2,19 @@ syntax = "proto3";
 
 package lb.v1;
 
+// go options
+
 option go_package = "github.com/akash-biswas-dev/grpc-lb/gen/lb/v1;genlbv1";
+
+// java options
+
+option java_multiple_files = true;
+option java_package = "com.github.akashbiswasdev.grpclbgen.v1";
 
 // The LoadBalancer service handles discovery and coordination.
 service LoadBalancerService {
+  // Ask the available server 
   rpc GetAddress(GetAddressRequest) returns (GetAddressResponse);
-  rpc GetServers(GetServersRequest) returns (GetServersResponse);
   // 1. Backend Registration (Server-side)
   // Backends (Service B) call this to join the pool.
   // Using a stream allows the LB to detect a disconnect immediately.
@@ -27,13 +34,6 @@ message GetAddressResponse {
   string address = 1;
 }
 
-message GetServersRequest {
-  string service_id = 1;
-}
-
-message GetServersResponse {
-  repeated string address = 1;
-}
 
 // --- Registration Messages ---
 
