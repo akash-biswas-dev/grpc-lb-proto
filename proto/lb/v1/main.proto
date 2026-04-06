@@ -9,7 +9,7 @@ option go_package = "github.com/akash-biswas-dev/grpc-lb/gen/lb/v1;genlbv1";
 // java options
 
 option java_multiple_files = true;
-option java_package = "com.github.akashbiswasdev.grpclbgen.v1";
+option java_package = "io.github.akashbiswasdev.grpclbgen.v1";
 
 // The LoadBalancer service handles discovery and coordination.
 service LoadBalancerService {
